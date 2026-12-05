@@ -15,6 +15,7 @@ import { Text } from "@/components/ui/Text";
 import { useServerVersion } from "@/lib/hooks";
 import { useTranslation } from "@/lib/i18n/hooks";
 import { SIDEBAR_WIDTH } from "@/lib/responsive";
+import useAppSettings from "@/lib/settings";
 import { useColorScheme } from "@/lib/useColorScheme";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
@@ -24,6 +25,7 @@ import {
   ChevronRight,
   Highlighter,
   House,
+  PanelLeftClose,
   Plus,
   Search,
   Tag,
@@ -334,6 +336,7 @@ export function DashboardSidebar() {
   const { data: lists } = useBookmarkLists();
   const { data: listStats } = useQuery(api.lists.stats.queryOptions());
   const { data: serverVersion } = useServerVersion();
+  const { settings, setSettings } = useAppSettings();
 
   const roots = Object.values(lists?.root ?? {});
   const ownedLists = roots.filter((node) => node.item.userRole === "owner");
@@ -355,7 +358,7 @@ export function DashboardSidebar() {
       style={{ width: SIDEBAR_WIDTH }}
       className="border-r border-border bg-card"
     >
-      <View className="px-5 pb-4 pt-3">
+      <View className="flex-row items-center justify-between pb-4 pl-5 pr-3 pt-3">
         <TailwindResolver
           className="color-foreground"
           comp={(styles) => (
@@ -366,6 +369,15 @@ export function DashboardSidebar() {
             />
           )}
         />
+        <Pressable
+          onPress={() => setSettings({ ...settings, showSidebar: false })}
+          accessibilityRole="button"
+          accessibilityLabel={t("settings.hide_sidebar")}
+          hitSlop={8}
+          className="p-2"
+        >
+          <PanelLeftClose size={ICON_SIZE} color={colors.grey} />
+        </Pressable>
       </View>
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 10, paddingBottom: 12 }}

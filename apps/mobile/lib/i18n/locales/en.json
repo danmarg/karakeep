@@ -528,6 +528,8 @@
     "theme_option_dark": "Dark",
     "theme_option_light": "Light",
     "keep_screen_awake_label": "Keep Screen Awake",
+    "show_sidebar": "Show Sidebar",
+    "hide_sidebar": "Hide Sidebar",
     "offline_articles_empty_title": "No Downloaded Articles",
     "offline_articles_empty_subtitle": "Turn on automatic downloads, or choose Download from a bookmark's ••• menu.",
     "offline_set_up_downloads": "Set Up Downloads",

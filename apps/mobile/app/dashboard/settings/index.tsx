@@ -15,12 +15,14 @@ import {
   SettingsNavigationRow,
   SettingsScreen,
   SettingsSeparator,
+  SettingsToggleRow,
   SettingsValueRow,
 } from "@/components/settings/settings-list";
 import { UserProfileHeader } from "@/components/settings/UserProfileHeader";
 import { Text } from "@/components/ui/Text";
 import { useClientConfig } from "@/lib/client-config";
 import { useServerVersion } from "@/lib/hooks";
+import { useSidebarAvailable } from "@/lib/responsive";
 import { getSystemLanguage } from "@/lib/i18n";
 import { useCommonActions, useTranslation } from "@/lib/i18n/hooks";
 import {
@@ -42,7 +44,8 @@ export default function Settings() {
   const router = useRouter();
   const api = useTRPC();
   const { logout } = useSession();
-  const { settings, isLoading } = useAppSettings();
+  const { settings, setSettings, isLoading } = useAppSettings();
+  const sidebarAvailable = useSidebarAvailable();
   const { t } = useTranslation();
   const actions = useCommonActions();
   const offlineLibrary = useOfflineLibrary(getOfflineLibraryScope(settings));
@@ -161,6 +164,19 @@ export default function Settings() {
           onPress={() => router.push("/dashboard/settings/theme")}
           value={themeLabels[settings.theme]}
         />
+        {sidebarAvailable ? (
+          <>
+            <SettingsSeparator />
+            <SettingsToggleRow
+              disabled={isLoading}
+              label={t("settings.show_sidebar")}
+              onValueChange={(showSidebar) =>
+                setSettings({ ...settings, showSidebar })
+              }
+              value={settings.showSidebar}
+            />
+          </>
+        ) : null}
         <SettingsSeparator />
         <SettingsNavigationRow
           isLoading={isLoading}
